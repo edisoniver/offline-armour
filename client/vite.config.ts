@@ -9,7 +9,13 @@ export default defineConfig({
     port: 5173,
     hmr: {
       port: 5173
-    }
+    },
+    allowedHosts: [
+      '.replit.dev',
+      '.repl.co',
+      'localhost',
+      '127.0.0.1'
+    ]
   },
   preview: {
     host: '0.0.0.0',

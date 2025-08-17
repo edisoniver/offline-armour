@@ -2,17 +2,24 @@ const express = require('express');
 const axios = require('axios');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
+const path = require('path');
 require('dotenv').config();
 
 const app = express();
-const PORT = process.env.PORT || 5170;
+const PORT = process.env.PORT || 5000;
 
+// Enable CORS for all origins in development/production
 app.use(cors({
-  origin: ['http://localhost:5173'],
+  origin: true,
   credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
 }));
 app.use(express.json({ limit: '25mb' }));
 app.use(cookieParser());
+
+// Serve static files from the React app build directory
+app.use(express.static(path.join(__dirname, '../client/dist')));
 
 // Cookie value for upstream auth
 const ADV_COOKIE = process.env.ADV_COOKIE;
@@ -126,8 +133,14 @@ app.get('/api/proxy/image', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`Proxy server running on http://localhost:${PORT}`);
+// Catch all handler: send back React's index.html file for client-side routing
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '../client/dist/index.html'));
+});
+
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Server running on http://0.0.0.0:${PORT}`);
+  console.log(`Serving React app from: ${path.join(__dirname, '../client/dist')}`);
 });
 
 

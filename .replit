@@ -1,11 +1,11 @@
-run = "npm run start"
-modules = ["nodejs-20"]
+run = "npm run install-all && npm start"
+modules = ["nix", "nodejs-20", "web"]
 
 [nix]
 channel = "stable-24_05"
 
 [deployment]
-run = ["sh", "-c", "npm run start"]
+run = ["sh", "-c", "npm run install-all && npm start"]
 
 [languages]
 

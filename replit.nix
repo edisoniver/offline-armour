@@ -1,7 +1,6 @@
 { pkgs }: {
   deps = [
     pkgs.nodejs_20
-    pkgs.nodePackages.npm
-    pkgs.nodePackages.vite
+    pkgs.npm-9_x
   ];
 }
